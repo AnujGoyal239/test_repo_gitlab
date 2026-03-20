@@ -1,3 +1,5 @@
+image: node:latest
+
 stages:
   - install
   - lint
@@ -8,12 +10,18 @@ stages:
   - healthcheck
 
 variables:
-  NPM_OPTS: "--legacy-peer-deps"
+  APP_NAME: test_repo_gitlab
 
 install:
   stage: install
   script:
-    - npm ci
+    - npm install
+  artifacts:
+    paths:
+      - node_modules/
+  cache:
+    paths:
+      - node_modules/
 
 lint:
   stage: lint
@@ -38,9 +46,9 @@ security:
 deploy:
   stage: deploy
   script:
-    - echo "Deploying to production"
+    - npm run deploy
 
 healthcheck:
   stage: healthcheck
   script:
-    - echo "Running health check"
+    - npm run healthcheck
