@@ -1,0 +1,46 @@
+stages:
+  - install
+  - lint
+  - test
+  - build
+  - security
+  - deploy
+  - healthcheck
+
+variables:
+  NPM_OPTS: "--legacy-peer-deps"
+
+install:
+  stage: install
+  script:
+    - npm ci
+
+lint:
+  stage: lint
+  script:
+    - npm run lint
+
+test:
+  stage: test
+  script:
+    - npm run test
+
+build:
+  stage: build
+  script:
+    - npm run build
+
+security:
+  stage: security
+  include:
+    - template: SAST.gitlab-ci.yml
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying to production"
+
+healthcheck:
+  stage: healthcheck
+  script:
+    - echo "Running health check"
